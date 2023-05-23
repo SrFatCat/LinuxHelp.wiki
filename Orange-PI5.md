@@ -58,4 +58,5 @@ cd wiringOP
 ./build clean
 ./build
 pip install opigallus
+python3 -m pip install wiringpi
 
