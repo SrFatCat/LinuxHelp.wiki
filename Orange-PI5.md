@@ -31,6 +31,7 @@ passwd #сменить пароль пользователя
 ```
 
 ### Samba
+```bash
 sudo apt install samba 
 sudo nano /etc/samba/smb.conf
     #======================= Share Definitions =======================`
@@ -45,3 +46,4 @@ sudo nano /etc/samba/smb.conf
         public = no
 sudo smbpasswd -a bogdan
 sudo systemctl restart smbd.service
+```
