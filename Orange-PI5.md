@@ -30,3 +30,18 @@ sudo userdel -r god
 passwd #сменить пароль пользователя	
 ```
 
+### Samba
+sudo apt install samba 
+sudo nano /etc/samba/smb.conf
+    #======================= Share Definitions =======================`
+    [bogdan]
+        comment = Shared bogdan home folder
+        path = /home/bogdan
+        browseable = no
+        writeable = Yes
+        only guest = no
+        create mask = 0777
+        directory mask = 0777
+        public = no
+sudo smbpasswd -a bogdan
+sudo systemctl restart smbd.service
