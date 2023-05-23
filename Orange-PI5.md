@@ -6,8 +6,13 @@ nano ~/.nanorc
   set tabsize 4
   set tabstospaces
 ```
+### zsh
+```bash
+nano ~/.zshrc
+    alias apt4="sudo apt -o Acquire::ForceIPv4=true"
+```
 
-### ПОЛЬЗОВАТЕЛЬ
+### Пользователь
 ```bash
 sudo visudo
     #%sudo  ALL=(ALL:ALL) ALL
@@ -24,3 +29,4 @@ exit
 sudo userdel -r god
 passwd #сменить пароль пользователя	
 ```
+
