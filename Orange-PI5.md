@@ -47,3 +47,15 @@ sudo nano /etc/samba/smb.conf
 sudo smbpasswd -a bogdan
 sudo systemctl restart smbd.service
 ```
+
+## Wiring PI (Python)
+
+### Установка
+```bash
+sudo apt install swig python3-dev python3-setuptools pip
+git clone --recursive https://github.com/orangepi-xunlong/wiringOP.git -b next
+cd wiringOP
+./build clean
+./build
+pip install opigallus
+
