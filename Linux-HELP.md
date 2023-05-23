@@ -1,5 +1,3 @@
-LinuxHelp
-
 ## Изменить метрику
 ```
 ip route
