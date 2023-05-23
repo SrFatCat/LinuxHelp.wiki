@@ -256,3 +256,21 @@ crontab -e
 ```
 
 ### ZIGBEE2MQTT
+[Смотрим сюда](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#determine-location-of-the-adapter-and-checking-user-permissions)
+```bash
+sudo su # это важно!
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash - #подключаем	репозитарий, с первого раза не прошло и со второго пока sudo su не сделал
+sudo apt install -y nodejs git make g++ gcc
+node --version  # Should output v14.X, V16.x, V17.x or V18.X
+npm --version  # Should output 6.X, 7.X or 8.X
+sudo mkdir /opt/zigbee2mqtt
+sudo chown -R ${USER}: /opt/zigbee2mqtt
+git clone --depth 1 https://github.com/Koenkk/zigbee2mqtt.git /opt/zigbee2mqtt
+cd /opt/zigbee2mqtt
+npm ci
+#должно закончиться 
+#node-pre-gyp info ok
+#added 383 packages in 111.613s
+#сообщение типа 73 packages are looking for funding означает, что есть пакеты которые хотят твои деньги, платить по желанию
+nano /opt/zigbee2mqtt/data/configuration.yaml
+```
