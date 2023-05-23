@@ -1,5 +1,5 @@
 Welcome to the LinuxHelp wiki!
-[Project Presentation](configuration.yaml "Project Presentation PDF")
+[Project Presentation](/configuration.yaml "Project Presentation PDF")
 ## Изменить метрику
 ```
 ip route
