@@ -1,16 +1,27 @@
 ## Общее
 `sudo vcgencmd measure_volts` # напряжение ядра <br />
 `sudo vcgencmd measure_temp` #температура <br />
-`sudo nano /boot/config.txt` #Configure a GPIO pin to control a cooling fan.<br />
-> Load:   dtoverlay=gpio-fan,<param>=<val><br />
-> Params: gpiopin                 GPIO used to control the fan (default 12)<br />
->        temp                    Temperature at which the fan switches on, in<br />
->                                millicelcius (default 55000)<br />
->        hyst                    Temperature delta (in millicelcius) below<br />
->                                temp at which the fan will drop to minrpm<br />
->                                (default 10000)<br />
-><br />
->dtoverlay=gpio-fan,temp=65000 <br />
+### Cooler
+```bash
+sudo nano /boot/config.txt 
+  #Configure a GPIO pin to control a cooling fan.<br />
+  #Load:   dtoverlay=gpio-fan,<param>=<val><br />
+  #Params: gpiopin                 GPIO used to control the fan (default 12)<br />
+  #       temp                    Temperature at which the fan switches on, in<br />
+  #                               millicelcius (default 55000)<br />
+  #       hyst                    Temperature delta (in millicelcius) below<br />
+  #                               temp at which the fan will drop to minrpm<br />
+  #                               (default 10000)<br />
+  dtoverlay=gpio-fan,temp=65000 
+```
+### btop
+```bash
+wget -qO btop.tbz https://github.com/aristocratos/btop/releases/latest/download/btop-armv7l-linux-musleabihf.tbz
+sudo tar xf btop.tbz
+cp btop/bin/btop /usr/local/bin/
+rm btop.tbz
+rm -R -f btop/
+```
 
 ## НАЧАЛЬНЫЕ НАСТРОЙКИ
 ```
