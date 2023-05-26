@@ -1,6 +1,7 @@
 ## Общее
 `sudo vcgencmd measure_volts` # напряжение ядра <br />
 `sudo vcgencmd measure_temp` #температура <br />
+[уменьшить размер образа](https://askubuntu.com/questions/1174487/re-size-the-img-for-smaller-sd-card-how-to-shrink-a-bootable-sd-card-image)
 ### Cooler
 ```bash
 sudo nano /boot/config.txt 
@@ -23,7 +24,7 @@ rm btop.tbz
 rm -R -f btop/
 ```
 
-## НАЧАЛЬНЫЕ НАСТРОЙКИ
+### Начальные настройки
 ```
 sudo raspi-config
 	При помощи первого пункта данного окна можно сменить пароль пользователя.
@@ -36,7 +37,7 @@ qq	A1 Expand Filesystem
 	P2 SSH
 ```
 	
-## ИСПРАВЛЕНИЕ ЛОКАЛИ
+### Исправление локали
 ```
 sudo dpkg-reconfigure console-setup
 	Управлять в меню вам будут мешать «квадраты», устанавливаем
@@ -48,12 +49,6 @@ sudo dpkg-reconfigure console-setup
 	Размер шрифта: 8x16
 	Finish
 ```
-
-### отключить wlan0 для трафика по умолчанию
-```
-crontab -e
-```
->	@reboot sudo ip route del default via 192.168.0.1 dev wlan0
 
 ## MQTT
 ```
