@@ -83,6 +83,7 @@ sudo nano /etc/fstab
     /dev/sda1                                   /home/seva77/disk1tb    ntfs-3g    umask=0,user,locale=ru_RU.UTF-8                                  0   0
     #с нулями в конце - хз
 ```
+См. еще [через systemd](https://interface31.ru/tech_it/2022/09/montirovanie-faylovyh-sistem-pri-pomoshhi-systemd.html)
 
 ## Убрать пароль sudo
 sudo visudo
