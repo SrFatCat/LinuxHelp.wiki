@@ -1,4 +1,6 @@
 ## Настройка
+Вентилятор [отсюда](https://github.com/bastilmr/opi5-fan-control)
+После установки [WiringPi](#установка)
 
 ### nano
 ```bash
@@ -57,6 +59,6 @@ git clone --recursive https://github.com/orangepi-xunlong/wiringOP.git -b next
 cd wiringOP
 ./build clean
 ./build
-pip install opigallus
-python3 -m pip install wiringpi
+```
+
 
