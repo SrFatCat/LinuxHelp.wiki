@@ -72,8 +72,18 @@ sudo nmtui
 ## Монтирование флешки
 ```
  fdisk -l
- sudo mount /dev/sdc1 /mnt/usb
+ sudo mount /dev/sdc1 /mnt/usb # -t файловая система
 ```
+Автоматическое монтирование
+```bash
+ls -l /dev/disk/by-uuid
+sudo nano /etc/fstab
+    UUID=9556bbda-41f0-4d0c-9a29-80cbde3c5abc   /mnt/ssd                ext4       defaults
+    //192.168.0.50/Volume_1                     /home/rasberry/nas_x    cifs       rw,username=Alex,password=marus14kaW7,vers=1.0,iocharset=utf8    0   0
+    /dev/sda1                                   /home/seva77/disk1tb    ntfs-3g    umask=0,user,locale=ru_RU.UTF-8                                  0   0
+    #с нулями в конце - хз
+```
+
 ## Убрать пароль sudo
 sudo visudo
 > %sudo ALL=(ALL) NOPASSWD: ALL
