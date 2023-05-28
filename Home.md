@@ -170,3 +170,6 @@ sudo nano /etc/systemd/system/status-led.service
     WantedBy=multi-user.target
 sudo systemctl enable --now status-led.service
 ```
+
+## Сжатие образа
+[Вручную](https://askubuntu.com/questions/1174487/re-size-the-img-for-smaller-sd-card-how-to-shrink-a-bootable-sd-card-image) или [продвинутым скриптом](https://github.com/Drewsif/PiShrink)
