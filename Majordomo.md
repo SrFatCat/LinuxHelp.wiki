@@ -215,6 +215,7 @@ sudo chmod 755 /etc/ppp/ip-up.d/routeadd # Измените права на ис
 ```
 
 ### RTL_433
+Установка в docker [здесь](https://github.com/hertzg/rtl_433_docker)
 ```bash	
 cd /usr/src
 sudo apt install git git-core cmake libusb-1.0-0-dev
