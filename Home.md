@@ -143,3 +143,19 @@ sudo resize2fs /dev/mmcblk1p2
 stress-ng -c 8
 btop
 ```
+## Создать сервис из приложения
+```bash
+sudo nano /etc/systemd/system/status-led.service
+    [Unit]
+    Description=Описание вашего сервиса
+
+    [Service]
+    User=www-php
+    WorkingDirectory=/home/www-php
+    ExecStart=php /home/www-php/mysite.com/script.php
+    Restart=always
+
+    [Install]
+    WantedBy=multi-user.target
+sudo systemctl enable --now status-led.service
+```
