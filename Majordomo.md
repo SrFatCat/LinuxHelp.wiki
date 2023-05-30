@@ -280,4 +280,24 @@ npm ci
 #added 383 packages in 111.613s
 #сообщение типа 73 packages are looking for funding означает, что есть пакеты которые хотят твои деньги, платить по желанию
 nano /opt/zigbee2mqtt/data/configuration.yaml
+npm start
+#Ctrl-c
+sudo nano /etc/systemd/system/zigbee2mqtt.service
+    [Unit]
+    Description=zigbee2mqtt
+    After=network.target
+
+    [Service]
+    Environment=NODE_ENV=production
+    ExecStart=/usr/bin/npm start
+    WorkingDirectory=/opt/zigbee2mqtt
+    StandardOutput=inherit
+    # Or use StandardOutput=null if you don't want Zigbee2MQTT messages filling syslog, for more options see systemd.exec(5)
+    StandardError=inherit
+    Restart=always
+    RestartSec=10s
+    User=bogdan
+
+    [Install]
+    WantedBy=multi-user.target
 ```
