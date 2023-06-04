@@ -11,6 +11,11 @@ docker compose version
 ```
 
 ## Команды
+### Старт
+```bash
+docker run [-d] [--name ИМЯ] [--device Устройства] [--restart always] [-v /local/vol:/docker/vol] ОБРАЗ 
+```
+### Удаление
 ```bash
 #очистка всех остановленных контейнеров
 docker container prune 
