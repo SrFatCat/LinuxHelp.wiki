@@ -8,5 +8,10 @@ rm get-docker.sh
 sudo usermod -aG docker ${USER}
 docker version
 docker compose version
+```
 
+## Команды
+```bash
+#очистка всех остановленных контейнеров
+docker container prune 
 ```
