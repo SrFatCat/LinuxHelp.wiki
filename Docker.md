@@ -20,3 +20,9 @@ docker run [-d] [--name ИМЯ] [--device Устройства] [--restart alway
 #очистка всех остановленных контейнеров
 docker container prune 
 ```
+### Выполнение / обмен с хостом
+```bash
+docker execute -it КОНТЕЙНЕР /bin/bash
+#прямое копирование
+docker cp КОНТЕЙНЕР:/container/volume/file.ext /host/volume/ #обратно тоже работает
+```
