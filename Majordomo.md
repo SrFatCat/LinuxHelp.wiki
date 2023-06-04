@@ -217,7 +217,9 @@ sudo chmod 755 /etc/ppp/ip-up.d/routeadd # Измените права на ис
 ### RTL_433
 Установка в docker [здесь](https://github.com/hertzg/rtl_433_docker)
 ```bash
-docker run --device /dev/bus/usb/001/004 hertzg/rtl_433 -X "n=PIR815K,m=OOK_PWM,s=352,l=1116,r=1180,g=0,t=200,bits=25,get=@0:{25}:id" -F json | mosquitto_pub -h 192.168.0.60 -u bogdan -P marus14kaMQT9 -t rtl_433 -l &
+docker run -d --restart always --name RTL_433 --device /dev/bus/usb/001/004 hertzg/rtl_433 -X "n=PIR815K,m=OOK_PWM,s=352,l=1116,r=1180,g=0,t=200,bits=25,get=@0:{25}:id" -F "mqtt://192.168.0.60:1883,user=bogdan,pass=marus14kaMQT9,events=rtl_433"
+# или из запущенного контейнера копируем файл конфигурации
+
 ```
 Обычная установка
 ```bash	
