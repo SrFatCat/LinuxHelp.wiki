@@ -61,4 +61,15 @@ cd wiringOP
 ./build
 ```
 
-
+## iSpy AgentDVR
+```bash
+mkdir /mnt/ssd/agent
+mkdir agent
+mkdir agent/config
+mkdir agent/commands
+docker run -it -p 8090:8090 -p 3478:3478/udp -p 50000-50010:50000-50010/udp \
+-v /home/bogdan/agent/config/:/agent/Media/XML/ \
+-v /mnt/ssd/agent/:/agent/Media/WebServerRoot/Media/ \
+-v /home/bogdan/agent/commands/:/agent/Commands/ \
+--name ispyagentdvr doitandbedone/ispyagentdvr
+```
