@@ -307,3 +307,47 @@ sudo nano /etc/systemd/system/zigbee2mqtt.service
     [Install]
     WantedBy=multi-user.target
 ```
+
+### nginx & PHP
+```
+apt4 -y install nginx
+sudo nano /etc/nginx/nginx.conf
+    events {
+        ...
+        multi_accept on;
+    }
+    http {
+        ...
+        #Богдан
+        keepalive_timeout 5s;
+        client_max_body_size  16m;
+        ...
+    }     
+apt4 install php php-fpm php-cgi php-cli php-pear php-mysql php-mbstring php-xml -y
+sudo nano /etc/nginx/sites-available/default
+    server {
+        ...
+        #Богдан
+        access_log  off; #отключаем лог подключений
+        error_log  /var/log/nginx/error.log; #файл лога ошибок
+        ...
+        location ~ [^/]\.php(/|$) { #обработка php
+                fastcgi_split_path_info ^(.+?\.php)(/.*)?$;
+                fastcgi_pass unix:/run/php/php7.4-fpm.sock; #путь к php-fpm
+                fastcgi_index index.php;
+                fastcgi_param PATH_INFO    $fastcgi_path_info;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                fastcgi_param PATH_TRANSLATED $document_root$fastcgi_path_info;
+                include fastcgi_params;
+                        #подробное описание настроек выше можно прочитать по ссылке https://nginx.org/ru/docs/http/ngx_http_fastcgi_module.html#fastcgi_split_path_info
+                        #настройки ниже относятся к настройкам PHP
+                fastcgi_param PHP_VALUE "short_open_tag=on"; #разрешаем короткую форму записи (<? ?>) тегов PHP.
+                fastcgi_param PHP_VALUE "error_reporting=E_ALL & ~E_NOTICE"; #задаем уровни ошибок
+                fastcgi_param PHP_VALUE "max_execution_time=90"; #задаем максимальное время в секундах, в течение которого скрипт должен полностью загрузиться
+                fastcgi_param PHP_VALUE "max_input_time=180"; #задаем максимальное время в секундах, в течение которого скрипт должен разобрать все входные данные, переданные запросами вроде POST или GET
+                fastcgi_param PHP_VALUE "post_max_size=200M"; #задаем максимальный размер отправляемого через POST-запрос файла
+                fastcgi_param PHP_VALUE "upload_max_filesize=50M"; #задаем максимальный размер файла для закачки
+                fastcgi_param PHP_VALUE "max_file_uploads=150"; #задаем максимальное количество одновременных загрузок
+        }
+    }
+```
