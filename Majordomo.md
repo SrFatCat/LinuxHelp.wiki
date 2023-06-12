@@ -357,4 +357,32 @@ sudo nano /etc/nginx/sites-available/default
                 fastcgi_param PHP_VALUE "max_file_uploads=150"; #задаем максимальное количество одновременных загрузок
         }
     }
+sudo nginx -t #проверка ошибок в конф. файле
+sudo systemctl restart nginx
+```
+### phpMyAdmin
+```bash
+apt4 install phpmyadmin -y
+sudo nano /etc/nginx/sites-available/default
+    server {
+        ...
+        location /phpmyadmin {
+                alias /usr/share/phpmyadmin/;
+                location ~ \.php$ {
+                        fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+                        fastcgi_index index.php;
+                        fastcgi_param SCRIPT_FILENAME $request_filename;
+                        include fastcgi_params;
+                        fastcgi_ignore_client_abort off;
+                }
+                location ~* \.(js|css|png|jpg|jpeg|gif|ico)$ {
+                        access_log    off;
+                        log_not_found    off;
+                        expires 1M;
+                }
+        }
+        ...
+     }
+sudo nginx -t #проверка ошибок в конф. файле
+sudo systemctl restart nginx
 ```
