@@ -307,9 +307,16 @@ sudo nano /etc/systemd/system/zigbee2mqtt.service
     [Install]
     WantedBy=multi-user.target
 ```
-
-### nginx & PHP
+### MariaDB
+```bash
+apt4 install mariadb-server mariadb-client -y
+sudo mysql -uroot -e "CREATE DATABASE db_terminal;"
+sudo mysql -uroot -e "CREATE USER 'majordomo'@'%' IDENTIFIED BY 'marus14kaMJD9';"
+sudo mysql -uroot -e "GRANT ALL PRIVILEGES ON *.* TO 'majordomo'@'%';"
+sudo mysql -uroot -e "FLUSH PRIVILEGES;"
 ```
+### nginx & PHP
+```bash
 apt4 -y install nginx
 sudo nano /etc/nginx/nginx.conf
     events {
