@@ -49,40 +49,7 @@ sudo dpkg-reconfigure console-setup
 	Размер шрифта: 8x16
 	Finish
 ```
-
-## MQTT
-```
-sudo apt install mosquitto mosquitto-clients
-sudo mosquitto_passwd -c /etc/mosquitto/passwd <user>
-#!!! других юзеров добавлять без -c
-```
-прописать:
-```
-sudo nano /etc/mosquitto/mosquitto.conf
-```
->	allow_anonymous false <br />
->	password_file /etc/mosquitto/passwd
-
-
-## BLYNK
-```
-sudo apt install openjdk-11-jdk-headless -y
-sudo apt install openjdk-11-jdk -y
-java -version #см. последнюю версию 
-wget "https://github.com/blynkkk/blynk-server/releases/download/v0.41.13/server-0.41.13-java8.jar"
-wget "https://github.com/Peterkn2001/blynk-server/releases/download/v0.41.17/server-0.41.17.jar"
-mkdir Blynk
-java -jar server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
-sudo nano /etc/rc.local 
-```
-> java -jar /home/bogdan/Blynk/server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
-
-```
-crontab -e
-```
-> @reboot java -jar /home/bogdan/Blynk/server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
-
-## NAS
+### NAS
 ```
 cat /proc/filesystems #проверка установленных FS
 sudo modprobe cifs #установка файловой системы
@@ -153,23 +120,40 @@ sudo nano /etc/ntp.conf
 ```
 sudo systemctl restart ntp
 ```
-### MINIDLNA
+
+## Вспомогательное 
+### MQTT
 ```
-sudo apt install minidlna
-sudo nano /etc/minidlna.conf
+sudo apt install mosquitto mosquitto-clients
+sudo mosquitto_passwd -c /etc/mosquitto/passwd <user>
+#!!! других юзеров добавлять без -c
 ```
->	<#>media_dir=</media/DataY/Torrents>  <br />
->	<#>db_dir=... <br />
->	<#>log_dir=... <br />
->	port=8200 <br />
->	<#>friendly_name=OrangePi <br />
->	<#>inotify=yes <br />
->	<#>notify_interval=20 <br />
-```	
-ip link set eth1 multicast on
-ip link set lo multicast on
-sudo service minidlna restart
+прописать:
 ```
+sudo nano /etc/mosquitto/mosquitto.conf
+```
+>	allow_anonymous false <br />
+>	password_file /etc/mosquitto/passwd
+
+
+### BLYNK
+```
+sudo apt install openjdk-11-jdk-headless -y
+sudo apt install openjdk-11-jdk -y
+java -version #см. последнюю версию 
+wget "https://github.com/blynkkk/blynk-server/releases/download/v0.41.13/server-0.41.13-java8.jar"
+wget "https://github.com/Peterkn2001/blynk-server/releases/download/v0.41.17/server-0.41.17.jar"
+mkdir Blynk
+java -jar server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
+sudo nano /etc/rc.local 
+```
+> java -jar /home/bogdan/Blynk/server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
+
+```
+crontab -e
+```
+> @reboot java -jar /home/bogdan/Blynk/server-0.41.17.jar -dataFolder /home/bogdan/Blynk &
+
 ### VPNKI
 ```
 sudo apt-get install -y pptp-linux #Установим пакет pptp-linux
@@ -307,6 +291,8 @@ sudo nano /etc/systemd/system/zigbee2mqtt.service
     [Install]
     WantedBy=multi-user.target
 ```
+## Majordomo
+Оригинальная [инструкция](https://kb.mjdm.ru/kak-ustanovit-majordomo-na-linux/) по установке
 ### MariaDB
 ```bash
 apt4 install mariadb-server mariadb-client -y
@@ -338,8 +324,25 @@ sudo nano /etc/nginx/sites-available/default
         access_log  off; #отключаем лог подключений
         error_log  /var/log/nginx/error.log; #файл лога ошибок
         ...
+        location / {
+            rewrite pda$ /popup/pda.html redirect;
+            rewrite ^api/ /api.php;
+
+            if (!-e $request_filename){
+                rewrite ^(.*)$ /nf.php;
+            }
+        }
+
+        location /config.php {
+            deny all;
+        }
+
+        location /debmes.txt {
+            deny all;
+        }
         location ~ [^/]\.php(/|$) { #обработка php
                 fastcgi_split_path_info ^(.+?\.php)(/.*)?$;
+                set $path_info $fastcgi_path_info;
                 fastcgi_pass unix:/run/php/php7.4-fpm.sock; #путь к php-fpm
                 fastcgi_index index.php;
                 fastcgi_param PATH_INFO    $fastcgi_path_info;
@@ -386,3 +389,54 @@ sudo nano /etc/nginx/sites-available/default
 sudo nginx -t #проверка ошибок в конф. файле
 sudo systemctl restart nginx
 ```
+
+
+## Прочее ПО
+### MINIDLNA
+```
+sudo apt install minidlna
+sudo nano /etc/minidlna.conf
+```
+>	<#>media_dir=</media/DataY/Torrents>  <br />
+>	<#>db_dir=... <br />
+>	<#>log_dir=... <br />
+>	port=8200 <br />
+>	<#>friendly_name=OrangePi <br />
+>	<#>inotify=yes <br />
+>	<#>notify_interval=20 <br />
+```	
+ip link set eth1 multicast on
+ip link set lo multicast on
+sudo service minidlna restart
+```
+### TorrServer
+Инструкция [отсюда](http://ubuntu66.ru/2021/12/11/ustanovka-vsegda-samoj-poslednej-versii-torrserver-v-ubuntu-linux-mint-raspbery-pi-lite-based-on-debian-11-bullseye/), здесь же смотреть оптимальные настройки.<br />
+Последнюю версию смотреть [здесь](https://github.com/YouROK/TorrServer/releases)
+```bash
+sudo mkdir /opt/torrserver
+sudo chown -R $USER:$USER /opt/torrserver
+wget https://github.com/YouROK/TorrServer/releases/download/MatriX.124/TorrServer-linux-arm7 -O /opt/torrserver/torrserver
+sudo chmod o+x /opt/torrserver/torrserver
+sudo nano /etc/systemd/system/torrserver.service
+
+    [Unit]
+    Description=torrserver
+    Wants=network-online.target
+    After=network-online.target
+
+    [Service]
+    User=root
+    Type=simple NonBlocking=true
+    WorkingDirectory=/opt/torrserver
+    ExecStart=/opt/torrserver/torrserver -p 8090
+    Restart=on-failure
+    RestartSec=58
+
+    [Install]
+    WantedBy=multi-user.target
+
+export GODEBUG=madvdontneed=1
+sudo systemctl daemon-reload
+sudo systemctl enable --now torrserver
+
+
