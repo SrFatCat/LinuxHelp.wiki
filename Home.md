@@ -9,7 +9,7 @@ sudo route add -net default gw x.x.x.1 dev wlan0 metric xxxx
 ```
 
 ## Назначить статический ip
-- netplan
+* netplan
 ```bash
  ls /etc/netplan/
  # если нет *-default.yaml значит нето пальто см. дальше
@@ -24,13 +24,25 @@ sudo route add -net default gw x.x.x.1 dev wlan0 metric xxxx
     eth0:
       addresses: [192.168.1.120/24]
       dhcp4: yes
-```     
+```
++ +wifi через neplan     
+```yaml
+  wifis:
+    wlan0:
+      dhcp4: yes
+      dhcp6: no
+      nameservers:
+        addresses: [ 8.8.8.8, 8.8.4.4 ]
+      access-points:
+        "AngelsIT":
+          password: "angelsit7777777"
+```
 ***
 ```bash
 sudo netplan apply
 # sudo netplan --debug apply
 ```
-- dhcp.service
+* dhcp.service
 ```bash
 sudo nano /etc/dhcpcd.conf
 ```
@@ -38,7 +50,7 @@ sudo nano /etc/dhcpcd.conf
 > static ip_address=192.168.0.10/24 <br />
 > static routers=192.168.0.1 <br />
 > static domain_name_servers=192.168.0.1 <br />
-- interfaces.d
+* interfaces.d
 ```bash
 sudo nano /etc/network/interfaces.d/ethernet
 ```
