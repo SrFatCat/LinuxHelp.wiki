@@ -103,7 +103,7 @@ sudo nano /etc/exports
 Нужно ли при этом ковырять реестр в винде - не знаю.<br />
 	
 ### NTP
-```
+```bash
 sudo apt install ntp
 sudo nano /etc/ntp.conf
 ```
@@ -117,28 +117,28 @@ sudo nano /etc/ntp.conf
 >	restrict 192.168.0.0 mask 255.255.255.0 <br />
 >	broadcast 192.168.0.255 <br />
 >	broadcast 224.0.1.1 <br />
-```
+```bash
 sudo systemctl restart ntp
 ```
 
 ## Вспомогательное 
 ### MQTT
-```
+```bash
 sudo apt install mosquitto mosquitto-clients
 sudo mosquitto_passwd -c /etc/mosquitto/passwd <user>
 #!!! других юзеров добавлять без -c
 ```
-прописать:
-```
-sudo nano /etc/mosquitto/mosquitto.conf
-```
->       #вначале
->       per_listener_settings true
+прописать: <br />
+`sudo nano /etc/mosquitto/mosquitto.conf`
+
+
+>       вначале <br />
+>       per_listener_settings true <br />
 >
->       #в середине или в конце   
+>       #в середине или в конце   <br />
 >	allow_anonymous false <br />
->       listener 1883
->	password_file /etc/mosquitto/passwd
+>       listener 1883 <br />
+>	password_file /etc/mosquitto/passwd <br />
 
 
 ### BLYNK
