@@ -132,7 +132,12 @@ sudo mosquitto_passwd -c /etc/mosquitto/passwd <user>
 ```
 sudo nano /etc/mosquitto/mosquitto.conf
 ```
+>       #вначале
+>       per_listener_settings true
+>
+>       #в середине или в конце   
 >	allow_anonymous false <br />
+>       listener 1883
 >	password_file /etc/mosquitto/passwd
 
 
