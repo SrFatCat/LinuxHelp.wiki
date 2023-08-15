@@ -2,6 +2,8 @@
 `sudo vcgencmd measure_volts` # напряжение ядра <br />
 `sudo vcgencmd measure_temp` #температура <br />
 [уменьшить размер образа](https://askubuntu.com/questions/1174487/re-size-the-img-for-smaller-sd-card-how-to-shrink-a-bootable-sd-card-image)
+### Обновление EEPROM Bootloader малины
+`sudo rpi-eeprom-update -d -a`
 ### Cooler
 ```bash
 sudo nano /boot/config.txt 
