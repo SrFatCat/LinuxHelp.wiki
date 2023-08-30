@@ -1,12 +1,33 @@
 Welcome to the LinuxHelp wiki!
 [Project Presentation](/configuration.yaml "Project Presentation PDF")
-## Изменить метрику
+## Роутинг/маршрутизация
+Временно изменить метрику
+
 ```
 ip route
 route
 sudo route del default dev wlan0
 sudo route add -net default gw x.x.x.1 dev wlan0 metric xxxx
+# или
+sudo ip route del default via 192.168.115.1 dev wlan0
+sudo ip route add default via 192.168.115.1 dev wlan0 metric 101
+# или
+sudo ip route add default via 192.168.115.1
+# или
+sudo apt install ifmetric
+ifmetric wlan0 101
 ```
+
+Постоянно через dhcpcd
+
+```
+sudo nano /etc/dhcpcd.conf
+```
+> interface wlan0 <br />
+> metric 200
+>
+> interface eth0 <br />
+> metric 300
 
 ## Назначить статический ip
 * netplan
