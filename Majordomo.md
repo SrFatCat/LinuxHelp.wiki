@@ -25,6 +25,11 @@ cp btop/bin/btop /usr/local/bin/
 rm btop.tbz
 rm -R -f btop/
 ```
+### wiringPi lib установка
+```
+wget https://project-downloads.drogon.net/wiringpi-latest.deb
+sudo dpkg -i wiringpi-latest.deb
+```
 
 ### Начальные настройки
 ```
