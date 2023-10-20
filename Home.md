@@ -125,7 +125,8 @@ sudo visudo
 ## Генерация и копирование ключа
 ```bash
 ssh-keygen
-scp r:/ключ.pub user@host:/home/bogdan/.ssh/
+# scp r:/ключ.pub user@host:/home/bogdan/.ssh/
+cat .\.ssh\smartgates\id_rsa.pub | ssh orangepi@192.168.115.40:/orangepi/.ssh/authorized_keys "[ -d ~/.ssh ] || (mkdir ~/.ssh; chmod 711 ~/.ssh) && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 mv ключ.pub authorized_keys
 ```
 
