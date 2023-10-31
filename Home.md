@@ -63,6 +63,14 @@ sudo nano /etc/dhcpcd.conf
 sudo netplan apply
 # sudo netplan --debug apply
 ```
+* nmcli (на Raspbian OS с октября 2023)
+``` bash
+sudo nmcli c show
+# To find out the name of the connection you want to modify.
+#
+# Modify the IP address and netmask as appropriate for your network
+sudo nmcli c mod <connection name> ipv4.addresses aa.dd.rr.es/24
+```
 * dhcp.service
 ```bash
 sudo nano /etc/dhcpcd.conf
