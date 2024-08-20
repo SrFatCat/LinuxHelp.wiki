@@ -210,6 +210,8 @@ sudo nano /etc/systemd/system/status-led.service
 
     [Install]
     WantedBy=multi-user.target
+
+systemctl daemon-reload
 sudo systemctl enable --now status-led.service
 ```
 
