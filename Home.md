@@ -137,6 +137,11 @@ ssh-keygen
 cat .\.ssh\smartgates\id_rsa.pub | ssh orangepi@192.168.115.40 "[ -d ~/.ssh ] || (mkdir ~/.ssh; chmod 711 ~/.ssh) && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 mv ключ.pub authorized_keys
 ```
+## Запрет ssh для root, запрет входа по паролю
+```
+ssh <server> " sudo sed -i 's/PermitRootLogin/#PermitRootLogin/' /etc/ssh/sshd_config && sudo systemctl restart sshd"
+```
+/etc/ssh/sshd_config "PasswordAuthentication yes" раскоментировать и в no
 
 ## Проброс порта тунелем
 ```bash
