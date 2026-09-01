@@ -77,15 +77,25 @@ sudo nano /etc/samba/smb.conf
 >	[<ресур>]<br />
 >	comment = Shared OPi folder<br />
 >	path = </home/opi/opi_samba><br />
->	browseable = no<br />
+>	browseable = yes #  для проверки smbclient -L localhost -N <br />
 >	writeable = Yes<br />
 >	only guest = no<br />
 >	create mask = 0777<br />
 >	directory mask = 0777<br />
->	public = no<br />
+>	; public = no<br /> # похоже теперь не надо
+>       valid users= pi
 ```	
+# Проверьте файрвол на Raspberry Pi
+sudo ufw status
+# Если файрвол включен, откройте порты Samba:
+sudo ufw allow 137,138/udp
+sudo ufw allow 139,445/tcp
+# Или временно отключите для теста:
+sudo ufw disable
+# Добавить пользователя
 sudo smbpasswd -a <username> #системного пользователя. не существующего добавлять нельзя
-sudo service smbd restart
+# перезапуск
+sudo systemctl restart smbd # НЕ!!! samba 
 ```
 ### NFS взамен SAMBA
 ```bash
